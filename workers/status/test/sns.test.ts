@@ -9,7 +9,7 @@ import { memoryState, stubFetch } from "./helpers.ts";
 const KEY = readFileSync(new URL("./fixtures/sns-test-signing.key", import.meta.url), "utf8");
 const CERT = readFileSync(new URL("./fixtures/sns-test-signing.pem", import.meta.url), "utf8");
 
-const TOPIC = "arn:aws:sns:eu-west-2:111111111111:kyc-vault-prod-cdot-id-status";
+const TOPIC = "arn:aws:sns:eu-west-2:111111111111:status-topic";
 const CERT_URL = "https://sns.eu-west-2.amazonaws.com/SimpleNotificationService-test.pem";
 const SUBSCRIBE_URL = `https://sns.eu-west-2.amazonaws.com/?Action=ConfirmSubscription&TopicArn=${TOPIC}&Token=t`;
 
@@ -26,8 +26,8 @@ const alarmNotification = (state: string, time: string, extra: Fields = {}) =>
   signed({
     Type: "Notification",
     MessageId: crypto.randomUUID(),
-    Subject: `ALARM: "kyc-vault-prod-cdot-id" in EU (London)`,
-    Message: JSON.stringify({ AlarmName: "kyc-vault-prod-cdot-id", NewStateValue: state, StateChangeTime: time }),
+    Subject: `ALARM: "status-alarm" in EU (London)`,
+    Message: JSON.stringify({ AlarmName: "status-alarm", NewStateValue: state, StateChangeTime: time }),
     Timestamp: "2026-12-10T21:00:01.000Z",
     ...extra,
   });

@@ -156,6 +156,9 @@ export async function handleSns(body: string, topicArn: string, store: StateStor
   if (!stored || changedAt >= stored.changedAt) {
     const state: AlarmState = { value: alarm.NewStateValue as AlarmValue, changedAt };
     await store.put(ALARM_KEY, JSON.stringify(state));
+    // The cron samples this once a minute and can miss a short ALARM; the log
+    // shows every change (`npx wrangler tail`).
+    console.log(`sns: cDot ID's alarm is ${state.value} since ${new Date(changedAt).toISOString()}`);
   }
   return new Response("recorded\n");
 }

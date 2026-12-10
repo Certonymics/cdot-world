@@ -84,7 +84,8 @@ Once, from this directory, with a Cloudflare account that holds the
    404. COS, C-Layer and P-Layer fill in within two minutes.
 5. In cma, apply the KYC stack for prod; its README gives the order. The apply
    subscribes this Worker, which confirms within seconds, and the alarm's first
-   state follows within minutes. Until then cDot ID shows "unknown".
+   state follows within minutes. Until then cDot ID shows "unknown". The Worker
+   logs every state it records, so `npx wrangler tail` shows each one arrive.
 6. Set up the mail probes (below).
 
 After that, a change is `npx wrangler deploy`. A change that adds a migration

@@ -19,6 +19,10 @@ import {
   type ServiceId,
 } from "./status.ts";
 
+/* One cache entry for every viewer. A query string must not make a new one, or
+   anyone could send each request through to D1, which the cron also uses. */
+export const summaryCacheKey = (url: string) => new Request(new URL("/status/api/summary", url).href);
+
 export interface Env extends MailEnv {
   DB: D1Database;
   SNS_TOPIC_ARN: string;
@@ -98,10 +102,11 @@ export default {
     if (pathname === "/status/api/summary" && request.method === "GET") {
       // Every viewer refreshes each minute; one D1 read serves them all for 30 s.
       const cache = caches.default;
-      const hit = await cache.match(request);
+      const key = summaryCacheKey(request.url);
+      const hit = await cache.match(key);
       if (hit) return hit;
       const response = await summary(env, Date.now());
-      ctx.waitUntil(cache.put(request, response.clone()));
+      ctx.waitUntil(cache.put(key, response.clone()));
       return response;
     }
     if (pathname === "/status/api/sns" && request.method === "POST") {

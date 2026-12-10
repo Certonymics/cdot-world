@@ -56,9 +56,9 @@ describe("checkPLayer", () => {
 });
 
 describe("checkCos", () => {
-  it("names itself, because COS's WAF refuses a request with no User-Agent", async () => {
+  it("sends a User-Agent, which a Worker's fetch leaves out", async () => {
     fetchStub = stubFetch((request) =>
-      request.headers.get("User-Agent") ? new Response("d1de903a1348") : new Response("Forbidden", { status: 403 }),
+      request.headers.get("User-Agent") ? new Response("commit") : new Response("Forbidden", { status: 403 }),
     );
     assert.equal((await checkCos()).result, "ok");
   });
