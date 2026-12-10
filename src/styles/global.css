@@ -731,3 +731,64 @@
   .invite h1 #handle{font-family:var(--font-mono);overflow-wrap:anywhere}
   .invite .btn[hidden]{display:none}
   @media(max-width:640px){.notfound,.invite{padding-top:110px}}
+
+  /* The status page (/status/). Each state wears a reserved --status-* colour
+     and always a label beside it; the day bars are one strip per service. */
+  .status-page{padding:136px 0 96px}
+  .status-page h1{font-family:var(--font-display);font-size:clamp(28px,5vw,40px);font-weight:600;line-height:1.15;margin:0 0 1.5rem}
+  .status-page [data-state="up"],.status-page [data-level="good"]{--state:var(--status-good)}
+  .status-page [data-state="degraded"],.status-page [data-level="warning"]{--state:var(--status-warning)}
+  .status-page [data-level="serious"]{--state:var(--status-serious)}
+  .status-page [data-state="down"],.status-page [data-level="critical"]{--state:var(--status-critical)}
+  .status-page [data-state="unknown"],.status-page [data-level="none"]{--state:var(--line)}
+  .status-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--state);flex:none}
+  .status-page [data-state="unknown"] .status-dot{background:transparent;box-shadow:inset 0 0 0 2px var(--ink-faint)}
+
+  .status-overall{
+    display:flex;align-items:center;gap:12px;
+    padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+    font-size:17px;font-weight:500;color:var(--ink);
+  }
+  .status-overall .status-dot{width:12px;height:12px}
+  .status-updated{margin:12px 0 0;font-size:14px;color:var(--ink-faint)}
+
+  .status-list{list-style:none;margin:40px 0 0;border-top:1px solid var(--line)}
+  .status-row{padding:24px 0;border-bottom:1px solid var(--line)}
+  .status-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .status-row h2{font-family:var(--font-display);font-size:1.125rem;font-weight:600;line-height:1.3;margin:0}
+  .status-desc{margin:4px 0 0;font-size:14px;color:var(--ink-dim);overflow-wrap:anywhere}
+  .status-pill{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+  .status-latency{font-family:var(--font-mono);font-size:12.5px;font-weight:400;color:var(--ink-faint)}
+  .status-latency:empty{display:none}
+  .status-notice{margin:10px 0 0;font-size:14px}
+  .status-notice a{color:var(--status-warning);text-decoration:underline;text-underline-offset:2px}
+
+  .status-bars{display:flex;gap:2px;height:34px;margin:16px 0 0}
+  .status-bars .status-bar{flex:1 1 0;min-width:0;height:100%;border-radius:2px}
+  .status-bar{background:var(--state)}
+  .status-bars .status-bar:hover{filter:brightness(1.25)}
+  .status-axis{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:12.5px;color:var(--ink-faint)}
+  .status-readout{color:var(--ink-dim);text-align:center;font-variant-numeric:tabular-nums}
+  .status-days-narrow{display:none}
+
+  .status-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;font-size:13px;color:var(--ink-dim)}
+  .status-legend > span{display:inline-flex;align-items:center;gap:8px}
+  .status-legend .status-bar{display:inline-block;width:8px;height:16px;border-radius:2px}
+
+  .status-how{font-family:var(--font-display);font-size:1.125rem;font-weight:600;margin:56px 0 12px}
+  .status-checks{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;font-size:14px}
+  .status-checks dt{color:var(--ink);font-weight:500}
+  .status-checks dd{color:var(--ink-dim)}
+  .status-footnote{margin:24px 0 0;max-width:720px;font-size:14px;line-height:1.7;color:var(--ink-faint)}
+
+  /* A phone shows the last 30 days, so each day stays wide enough to see. */
+  @media(max-width:640px){
+    .status-page{padding:108px 0 64px}
+    .status-bars{gap:1px}
+    .status-bars .status-bar:nth-child(-n+60){display:none}
+    .status-days-wide{display:none}
+    .status-days-narrow{display:inline}
+    .status-head{flex-direction:column;gap:8px}
+    .status-checks{grid-template-columns:1fr;gap:2px}
+    .status-checks dd{margin-bottom:10px}
+  }

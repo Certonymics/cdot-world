@@ -19,6 +19,7 @@ import { faq, textBlocks } from "../data/faq.mjs";
 import { getArticles, formatDate } from "../lib/sanity.js";
 import { blogLive } from "../data/blog.mjs";
 import { textPages } from "../data/pages.mjs";
+import { statusPage } from "../data/status.mjs";
 
 /* Hard-wraps to the width the rest of the file uses, indenting continuation
    lines to sit under the text of a numbered entry. */
@@ -149,6 +150,7 @@ ${faqText}
 - [cDot](https://cdot.world/): ${blogLive ? "the landing page" : "the single landing page"} - mission, the problem, the three
   chains and their specifications, use cases, and contact.${blogPages ? "\n" + blogPages : ""}
 ${textPagesList}
+${wrap(`- [${statusPage.heading}](https://cdot.world/status/): ${statusPage.description}`, 100, "  ")}
 
 ${relationships}
 

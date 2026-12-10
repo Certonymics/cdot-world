@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cdot-world-status",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  // Reachable only through the route below, on the site's own origin.
+  "workers_dev": false,
+  "preview_urls": false,
+  // A Worker route runs ahead of the Pages project on the same hostname, so
+  // these paths are the Worker's and the rest of cdot.world stays Pages'.
+  "routes": [{ "pattern": "cdot.world/status/api/*", "zone_name": "cdot.world" }],
+  "triggers": {
+    "crons": ["* * * * *"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cdot-world-status",
+      // From `npx wrangler d1 create cdot-world-status` (README, "Deploying").
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "observability": { "enabled": true },
+  // Secrets (`npx wrangler secret put <NAME>`, README): SNS_TOPIC_ARN, kept
+  // out of this public repository because it names an AWS account;
+  // GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN,
+  // OUTLOOK_CLIENT_ID, OUTLOOK_REFRESH_TOKEN.
+}

@@ -64,6 +64,15 @@
     --ink-faint:rgba(234,243,255,.5);
     --danger:#ff9b9b;
 
+    /* --- status (the status page only) ------------------------------------ */
+    /* Reserved for a service's state and a day's uptime, never decoration or a
+       series colour, and always shown beside a label. All four clear 3:1
+       against --bg-0, as a state mark must. */
+    --status-good:#0aac23;
+    --status-warning:#fbb315;
+    --status-serious:#f18a59;
+    --status-critical:#e5484d;
+
     /* --- accent ramp ------------------------------------------------------ */
     --brand:#566AFD;   /* primary-500 - brand blue, matches logo + sibling repos */
     /* primary-600. For white text on a brand-coloured fill only: #fff on
