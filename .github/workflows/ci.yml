@@ -73,6 +73,12 @@ jobs:
       - name: SEO, structured data and company details
         run: npm run check:seo
 
+      # The status Worker (workers/status) has its own dependencies, types and
+      # tests; it is deployed separately from the site.
+      - name: Status Worker
+        working-directory: workers/status
+        run: npm ci && npm run typecheck && npm test
+
       # Informational. Advisories in build tooling are worth seeing on every run,
       # but they should not stop a change that does not touch dependencies, so this
       # step reports and never fails the job.

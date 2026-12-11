@@ -1,0 +1,171 @@
+---
+/* The public status page. The services and their copy come from
+   src/data/status.mjs; their live state from the status Worker
+   (workers/status), which answers /status/api/summary on this origin. The page
+   is static: the inline script below fills each row and refreshes every minute. */
+import Layout from "../layouts/Layout.astro";
+import { statusPage, statusServices } from "../data/status.mjs";
+
+const DAYS = 90;
+const MOBILE_DAYS = 30;
+---
+<Layout title={statusPage.title} description={statusPage.description}>
+  <section class="status-page">
+    <div class="wrap">
+      <p class="eyebrow">Status</p>
+      <h1>{statusPage.heading}</h1>
+      <p class="status-overall" id="status-overall" data-state="unknown" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-overall-text">Checking the services…</span>
+      </p>
+      <p class="status-updated" id="status-updated">Each service is checked every minute.</p>
+      <noscript><p class="status-updated">This page needs JavaScript to show live status.</p></noscript>
+
+      <ol class="status-list">
+        {statusServices.map((s) => (
+          <li class="status-row" data-service={s.id}>
+            <div class="status-head">
+              <div>
+                <h2>{s.name}</h2>
+                <p class="status-desc">{s.description}</p>
+              </div>
+              <p class="status-pill" data-state="unknown">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-label">Unknown</span>
+                <span class="status-latency"></span>
+              </p>
+            </div>
+            <p class="status-notice" hidden><a href="#" target="_blank" rel="noopener noreferrer"></a></p>
+            <div class="status-bars" role="img" aria-label="No uptime recorded yet.">
+              {Array.from({ length: DAYS }, () => <span class="status-bar" data-level="none"></span>)}
+            </div>
+            <div class="status-axis">
+              <span><span class="status-days-wide">{DAYS} days ago</span><span class="status-days-narrow">{MOBILE_DAYS} days ago</span></span>
+              <span class="status-readout"></span>
+              <span>Today</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="status-legend">
+        <span><span class="status-bar" data-level="good" aria-hidden="true"></span>99.9% up or more</span>
+        <span><span class="status-bar" data-level="warning" aria-hidden="true"></span>99% to 99.9%</span>
+        <span><span class="status-bar" data-level="serious" aria-hidden="true"></span>95% to 99%</span>
+        <span><span class="status-bar" data-level="critical" aria-hidden="true"></span>Below 95%</span>
+        <span><span class="status-bar" data-level="none" aria-hidden="true"></span>No data</span>
+      </div>
+
+      <h2 class="status-how">How each service is checked</h2>
+      <dl class="status-checks">
+        {statusServices.map((s) => (
+          <>
+            <dt>{s.name}</dt>
+            <dd>{s.check}</dd>
+          </>
+        ))}
+      </dl>
+      <p class="status-footnote">
+        A service shows as down after two failed checks in a row, so one lost request is not an outage.
+        A day's uptime counts only the checks that could decide: when a check cannot run, for instance
+        while its test mailbox is signed out, that minute counts neither way. Times are UTC.
+      </p>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const LABELS = { up: "Operational", degraded: "Degraded", down: "Down", unknown: "Unknown" };
+      const dayFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+      const timeFormat = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+      const percent = (u) => `${(Math.floor(u * 10000) / 100).toFixed(2)}%`;
+
+      // A day's colour by its downtime: 99.9% is 1.4 minutes, 99% 14.4, 95% 72.
+      const level = (u) => (u === null ? "none" : u >= 0.999 ? "good" : u >= 0.99 ? "warning" : u >= 0.95 ? "serious" : "critical");
+      const dayText = (d) => `${dayFormat.format(new Date(d.day))}: ${d.uptime === null ? "no data" : `${percent(d.uptime)} up`}`;
+
+      const rows = new Map([...document.querySelectorAll(".status-row")].map((row) => [row.dataset.service, row]));
+      const overall = document.getElementById("status-overall");
+      const overallText = document.getElementById("status-overall-text");
+      const updated = document.getElementById("status-updated");
+
+      function renderRow(row, s) {
+        const pill = row.querySelector(".status-pill");
+        pill.dataset.state = s.status;
+        pill.querySelector(".status-label").textContent = LABELS[s.status];
+        pill.querySelector(".status-latency").textContent = s.latencyMs === null ? "" : `${s.latencyMs} ms`;
+        pill.title = s.since ? `${LABELS[s.status]} since ${dayFormat.format(new Date(s.since))}, ${timeFormat.format(new Date(s.since))} UTC` : "";
+
+        const notice = row.querySelector(".status-notice");
+        notice.hidden = !s.notice;
+        if (s.notice) {
+          const link = notice.querySelector("a");
+          link.textContent = s.notice.text;
+          link.href = s.notice.url;
+        }
+
+        const bars = row.querySelectorAll(".status-bars .status-bar");
+        s.days.forEach((d, i) => {
+          bars[i].dataset.level = level(d.uptime);
+          bars[i].dataset.text = dayText(d);
+        });
+        const bad = s.days.filter((d) => d.uptime !== null && d.uptime < 0.999).length;
+        const total = s.uptime === null ? "No uptime recorded yet" : `${percent(s.uptime)} uptime over the last 90 days`;
+        row.querySelector(".status-bars").setAttribute("aria-label", `${total}${bad ? `, ${bad} ${bad === 1 ? "day" : "days"} with downtime` : ""}.`);
+        const readout = row.querySelector(".status-readout");
+        readout.dataset.total = s.uptime === null ? "" : `${percent(s.uptime)} over 90 days`;
+        readout.textContent = readout.dataset.total;
+      }
+
+      function renderOverall(services, names) {
+        const ids = Object.keys(services);
+        const named = (state) => ids.filter((id) => services[id].status === state).map((id) => names.get(id));
+        const down = named("down");
+        const degraded = named("degraded");
+        const up = named("up");
+        let state = "up";
+        let text = "All services are operational.";
+        if (down.length) [state, text] = ["down", `Down: ${down.join(", ")}.`];
+        else if (degraded.length) [state, text] = ["degraded", `Degraded: ${degraded.join(", ")}.`];
+        else if (up.length < ids.length) [state, text] = ["unknown", `${up.length} of ${ids.length} services confirmed operational.`];
+        overall.dataset.state = state;
+        overallText.textContent = text;
+      }
+
+      const names = new Map([...rows].map(([id, row]) => [id, row.querySelector("h2").textContent]));
+
+      async function refresh() {
+        try {
+          const response = await fetch("/status/api/summary", { cache: "no-store" });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const summary = await response.json();
+          for (const [id, row] of rows) if (summary.services[id]) renderRow(row, summary.services[id]);
+          renderOverall(summary.services, names);
+          updated.textContent = `Updated ${timeFormat.format(new Date(summary.generatedAt))} UTC. Each service is checked every minute.`;
+        } catch {
+          overall.dataset.state = "unknown";
+          overallText.textContent = "Live status is unavailable right now. Retrying every minute.";
+        }
+      }
+
+      // Hovering or tapping a day shows it under the bars; leaving shows the total again.
+      for (const row of rows.values()) {
+        const readout = row.querySelector(".status-readout");
+        const strip = row.querySelector(".status-bars");
+        strip.addEventListener("pointerover", (event) => {
+          if (event.target.dataset.text) readout.textContent = event.target.dataset.text;
+        });
+        strip.addEventListener("pointerleave", () => {
+          readout.textContent = readout.dataset.total || "";
+        });
+      }
+
+      refresh();
+      setInterval(() => {
+        if (document.visibilityState === "visible") refresh();
+      }, 60_000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") refresh();
+      });
+    })();
+  </script>
+</Layout>

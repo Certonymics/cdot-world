@@ -102,6 +102,8 @@ public/
 functions/
   i/[handle].ts               Pages Function behind the chat invite link /i/<handle>
   g/[token].ts                Pages Function behind the group link /g/<token>
+workers/
+  status/                     the Worker behind /status: checks every minute, keeps uptime in D1 (see "The status page")
 brand/palette.json            canonical brand definition
 scripts/
   check-brand.mjs             `npm run brand:check`
@@ -176,6 +178,25 @@ app makes a new link, and the old one stops working.
 - `/g/*` is claimed in `apple-app-site-association` next to `/i/*`;
   `assetlinks.json` already covers the whole domain. The page is `noindex` and
   left out of the sitemap, like the invite page.
+
+## The status page
+
+`https://cdot.world/status/` shows whether the services cDot runs on are up:
+COS, cDot ID, the C-Layer and P-Layer testnets, and the Gmail and Outlook APIs,
+each with 90 days of daily uptime.
+
+- `src/pages/status.astro` is a static page. Its services and their copy come
+  from `src/data/status.mjs`, which `/llms.txt` also reads. One inline script
+  fills each row from `/status/api/summary` and refreshes every minute.
+- `workers/status/` is the Cloudflare Worker that answers `/status/api/*` on
+  this hostname, through a Worker route that runs ahead of this Pages project.
+  It checks every service each minute, keeps the history in D1, and receives
+  cDot ID's state from AWS. It deploys on its own with `wrangler deploy`, not
+  with the site. Its README covers what each check does, the one-time setup and
+  the mail probes' OAuth clients.
+
+The page asks only its own origin, so the Content-Security-Policy needs no new
+`connect-src`.
 
 ## Brand tokens
 
