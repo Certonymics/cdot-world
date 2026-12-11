@@ -15,9 +15,9 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "cdot-world-status",
-      // From `npx wrangler d1 create cdot-world-status` (README, "Deploying").
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "cdot-status",
+      // From `npx wrangler d1 create cdot-status` (README, "Deploying").
+      "database_id": "dbf02bbf-f31c-4c97-9c56-7c92e162f65e",
       "migrations_dir": "migrations",
     },
   ],

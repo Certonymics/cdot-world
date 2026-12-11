@@ -73,9 +73,9 @@ minutes; a change lost after that leaves the page wrong until the next one.
 Once, from this directory, with a Cloudflare account that holds the
 `cdot.world` zone:
 
-1. `npx wrangler d1 create cdot-world-status`, and put the printed
+1. `npx wrangler d1 create cdot-status`, and put the printed
    `database_id` in `wrangler.jsonc`.
-2. `npx wrangler d1 migrations apply cdot-world-status --remote`.
+2. `npx wrangler d1 migrations apply cdot-status --remote`.
 3. `npx wrangler secret put SNS_TOPIC_ARN`, the topic's ARN from the KYC
    stack. It is a secret only because this repository is public and the ARN
    names an AWS account.
@@ -89,7 +89,7 @@ Once, from this directory, with a Cloudflare account that holds the
 6. Set up the mail probes (below).
 
 After that, a change is `npx wrangler deploy`. A change that adds a migration
-runs `npx wrangler d1 migrations apply cdot-world-status --remote` first.
+runs `npx wrangler d1 migrations apply cdot-status --remote` first.
 
 ## Mail probes
 
@@ -146,7 +146,7 @@ made for them and used nowhere else.
 To run the Worker against the real services:
 
 ```bash
-npx wrangler d1 migrations apply cdot-world-status --local
+npx wrangler d1 migrations apply cdot-status --local
 npx wrangler dev --local --test-scheduled
 curl "http://localhost:8787/__scheduled?cron=*+*+*+*+*"   # one round of checks
 curl http://localhost:8787/status/api/summary
