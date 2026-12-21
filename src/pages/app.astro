@@ -1,0 +1,111 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { downloads } from "../data/downloads.mjs";
+
+// The link the cDot app's "Use cDot on your computer" screen copies and
+// shares. One inline script reads which computer opened it and shows that
+// computer's download first; without it, or on a computer it does not know,
+// every download shows alike. noindex and out of the sitemap while the desktop
+// app is not public, like the invite pages.
+const title = "Download cDot for your computer";
+const description =
+  "Download the cDot desktop app for Mac, Windows or Linux, then link it to cDot on your phone to read and send encrypted email on your computer.";
+---
+
+<Layout title={title} description={description} noindex>
+  <section class="getapp">
+    <div class="wrap getapp-grid">
+      <div class="getapp-copy">
+        <p class="eyebrow">cDot desktop app</p>
+        <h1>
+          cDot for <span class="glow"><span data-for="unknown phone">your computer</span>{downloads.map((d) => <span data-for={d.os} hidden>{d.label}</span>)}</span>
+        </h1>
+        <p class="sub">Read and send encrypted email on your computer, then link it to the cDot app on your phone with one scan.</p>
+        {downloads.map((d) => (
+          <div class="getapp-primary" data-for={d.os} hidden>
+            <a class="btn btn-primary btn-download" href={d.url}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" /></svg>
+              Download cDot for {d.label}
+            </a>
+            <p class="getapp-format">{d.detail} · {d.type}</p>
+            {d.hint && <p class="getapp-hint">{d.hint}</p>}
+            <p class="getapp-other">Not on {d.os === "mac" ? "a Mac" : d.label}? <a href="#downloads">See all downloads</a></p>
+          </div>
+        ))}
+        <p class="getapp-choose" data-for="unknown">Choose your computer below.</p>
+        <div class="getapp-phone" data-for="phone" hidden>
+          <p>You're on a phone or tablet. Open <span class="getapp-link">cdot.world/app</span> on your computer to download cDot there.</p>
+          <button class="btn btn-ghost" type="button" id="copy-link">Copy link</button>
+        </div>
+      </div>
+      <div class="getapp-steps">
+        <h2>Then link your phone</h2>
+        <ol>
+          <li><span>Open cDot on your computer. It shows a code.</span></li>
+          <li><span>Scan the code with the cDot app on your phone.</span></li>
+          <li><span>Read and send encrypted email on your computer.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="downloads" id="downloads">
+    <div class="wrap">
+      <h2>All downloads</h2>
+      <div class="downloads-grid">
+        {downloads.map((d) => (
+          <div class="dl-card" data-platform={d.os}>
+            <div class="dl-head">
+              <span class="dl-name">{d.name}</span>
+              <span class="dl-yours" hidden>Your computer</span>
+            </div>
+            <p class="dl-detail">{d.detail}</p>
+            <p class="dl-type">{d.type}</p>
+            <a class="btn btn-primary" href={d.url}>Download for {d.label}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      // Which computer this is, from what the browser says about itself.
+      // Android says Linux too, so phones are told apart first; iPadOS says it
+      // is a Mac and only its touch points give it away. Chrome OS and
+      // anything else unrecognised get the plain list.
+      function detect(ua, data, touchPoints) {
+        if ((data && data.mobile) || /Android|iPhone|iPad|iPod/.test(ua)) return "phone";
+        if (/Macintosh/.test(ua) && touchPoints > 1) return "phone";
+        var platform = (data && data.platform) || ua;
+        if (/CrOS|Chrome OS/.test(platform + " " + ua)) return "unknown";
+        if (/mac/i.test(platform)) return "mac";
+        if (/Windows/.test(platform)) return "windows";
+        if (/Linux/i.test(platform)) return "linux";
+        return "unknown";
+      }
+      var os = detect(navigator.userAgent, navigator.userAgentData, navigator.maxTouchPoints);
+
+      document.querySelectorAll("[data-for]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-for").split(" ").indexOf(os) === -1;
+      });
+      // This computer's card says so and keeps the filled button; on a phone
+      // none is filled, since nothing there can be installed.
+      document.querySelectorAll(".dl-card").forEach(function (card) {
+        var yours = card.getAttribute("data-platform") === os;
+        card.classList.toggle("is-yours", yours);
+        card.querySelector(".dl-yours").hidden = !yours;
+        var filled = yours || os === "unknown";
+        var button = card.querySelector(".btn");
+        button.classList.toggle("btn-primary", filled);
+        button.classList.toggle("btn-ghost", !filled);
+      });
+
+      var copy = document.getElementById("copy-link");
+      copy.hidden = !navigator.clipboard;
+      copy.addEventListener("click", function () {
+        navigator.clipboard.writeText("https://cdot.world/app").then(function () {
+          copy.textContent = "Copied";
+        });
+      });
+    })();
+  </script>
+</Layout>

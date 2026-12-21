@@ -188,7 +188,9 @@
   .cf-submit{margin-top:18px}
   .logo-sprite{position:absolute}
   .btn-primary:hover{transform:translateY(-1px);box-shadow:var(--glow-btn-hover)}
-  .btn-ghost{color:var(--ink);border:1px solid rgba(var(--accent-rgb),.35)}
+  /* background as well: on a <button>, rather than a link, the UA's own fill
+     would otherwise show behind the pale label. */
+  .btn-ghost{color:var(--ink);background:transparent;border:1px solid rgba(var(--accent-rgb),.35)}
   .btn-ghost:hover{border-color:var(--cyan);transform:translateY(-1px)}
   /* The map and the theme toggle already ring on focus; the buttons and links
      did not, so a keyboard reader tabbing through the hero got whatever the UA
@@ -731,3 +733,49 @@
   .invite h1 #handle{font-family:var(--font-mono);overflow-wrap:anywhere}
   .invite .btn[hidden]{display:none}
   @media(max-width:640px){.notfound,.invite{padding-top:110px}}
+
+  /* The desktop app's download page (/app). The page's inline script unhides
+     the [data-for] blocks for the computer that opened it and marks that
+     computer's card; without the script every download shows alike. [hidden]
+     is restated because these blocks set their own display. */
+  /* The hero's wash, sized to land on --bg-0 before the section's edge so no
+     seam shows where All downloads begins. */
+  .getapp{padding:172px 0 64px;
+    background:radial-gradient(900px 440px at 78% 12%,var(--bg-2) 0%,var(--bg-1) 36%,var(--bg-0) 72%)}
+  @media(max-width:640px){.getapp{padding:120px 0 40px;
+    background:radial-gradient(96vw 52vh at 88% 14%,var(--bg-2) 0%,var(--bg-1) 30%,var(--bg-0) 70%)}}
+  .getapp [hidden],.downloads [hidden]{display:none}
+  .getapp-grid{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+  .getapp-copy{flex:1 1 480px;min-width:0}
+  .getapp-primary{margin-top:36px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .btn-download{display:inline-flex;align-items:center;gap:10px;font-size:16px;padding:13px 24px}
+  .btn-download svg{width:18px;height:18px;flex-shrink:0}
+  .getapp-format{font-family:var(--font-mono);font-size:13px;color:var(--ink-dim)}
+  .getapp-hint{max-width:480px;font-size:14px;color:var(--ink-dim)}
+  .getapp-other{margin-top:8px;font-size:14.5px;color:var(--ink-dim)}
+  .getapp-other a{color:var(--blue)}
+  .getapp-choose{margin-top:28px;font-size:15.5px}
+  .getapp-phone{margin-top:28px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-size:15px}
+  .getapp-link{font-family:var(--font-mono);color:var(--cyan)}
+  .getapp-steps{flex:1 1 320px;min-width:0;padding:28px;border-radius:16px;background:var(--card);
+    border:1px solid var(--line);box-shadow:var(--shadow-card)}
+  .getapp-steps h2{font-family:var(--font-display);font-size:21px;font-weight:500;margin-bottom:20px}
+  .getapp-steps ol{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:18px}
+  .getapp-steps li{counter-increment:step;display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:var(--ink-dim)}
+  .getapp-steps li::before{content:counter(step);flex-shrink:0;width:28px;height:28px;border-radius:50%;
+    background:var(--brand-strong);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:13px;line-height:1}
+  .getapp-steps li span{padding-top:2px}
+  .downloads{padding-top:48px}
+  .downloads h2{font-family:var(--font-display);font-size:24px;font-weight:500;margin-bottom:20px}
+  .downloads-grid{display:flex;flex-wrap:wrap;gap:16px}
+  .dl-card{flex:1 1 260px;min-width:0;padding:20px;border-radius:14px;background:var(--card);
+    border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+  .dl-card.is-yours{background:rgba(var(--brand-rgb),.1);border-color:var(--field-border)}
+  .dl-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .dl-name{font-size:17px;font-weight:600}
+  .dl-yours{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(var(--brand-rgb),.22)}
+  .dl-detail{font-size:14px;color:var(--ink-dim)}
+  .dl-type{font-family:var(--font-mono);font-size:13px;color:var(--ink-dim)}
+  .dl-card .btn{margin-top:10px;align-self:flex-start}

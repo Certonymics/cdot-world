@@ -77,6 +77,7 @@ src/
   data/network.mjs            THE CHAINS' FACTS - specs, status, descriptions (see below)
   data/company.mjs            THE COMPANY'S FACTS and how the sites relate (see below)
   data/blog.mjs               the Blog's on/off switch and Sanity project (see "The Blog")
+  data/downloads.mjs          the desktop app's three download links (see "The desktop download page")
   blog/                       the Blog's two page templates - NOT in pages/: added as routes only while it is on
   lib/sanity.js               reads articles from Sanity at build time
   lib/portable-text.js        renders an article body (Sanity Portable Text) to HTML
@@ -87,6 +88,7 @@ src/
     sitemap.xml.ts            generates /sitemap.xml from the pages that exist
     404.astro                 not-found page; noindex, no canonical
     privacy.astro             the Privacy Notice: c.Email's privacy policy, naming cDot; the app's KYC consent links here
+    app.astro                 /app, the desktop app's download page; noindex (see "The desktop download page")
   components/
     Header.astro              logo lockup + tagline + nav + mobile menu script
     Footer.astro              logo, contact email, c.Email link, copyright
@@ -190,6 +192,33 @@ app makes a new link, and the old one stops working.
 - `/g/*` is claimed in `apple-app-site-association` next to `/i/*`;
   `assetlinks.json` already covers the whole domain. The page is `noindex` and
   left out of the sitemap, like the invite page.
+
+## The desktop download page
+
+`https://cdot.world/app` is where the cDot app's "Use cDot on your computer"
+screen sends people to install the desktop app; the phone copies or shares the
+link, and the person opens it on their computer.
+
+- `src/pages/app.astro` offers the download for the computer that opened it.
+  One inline script reads the browser's user agent (and its client hints,
+  where it has them), unhides the `[data-for]` blocks for that computer and
+  marks its card in "All downloads". A phone or tablet is told to open the
+  page on a computer and gets a Copy link button. Chrome OS, anything
+  unrecognised and a browser without JavaScript see the three downloads alike.
+- The links are in `src/data/downloads.mjs`: fixed names under
+  `https://downloads.cdot.world/desktop/`, the `cdot-downloads` R2 bucket's
+  public domain. Each production run of cma's Desktop macOS, Windows and Linux
+  release workflows overwrites its installer there, so the page needs no
+  change for a new release. A name changes here and in cma's
+  `.github/actions/desktop-download` together.
+- The Mac build is for Apple silicon only, and a browser on an Intel Mac
+  cannot be told apart, so the page says which Macs it is for. The Windows
+  installer is not signed yet, so the page explains SmartScreen's warning;
+  drop that hint once it is.
+- The page is `noindex` and left out of the sitemap while the desktop app is
+  not public. To launch it, drop `noindex`, take `app` out of `EXCLUDED` in
+  `sitemap.xml.ts` and list it in `llms.txt`'s Pages; `npm run check:seo`
+  then checks its head tags.
 
 ## Brand tokens
 
