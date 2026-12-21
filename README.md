@@ -41,7 +41,7 @@ verbatim will 404. Whatever the host, it needs:
 |---|---|
 | Build command | `npm run build` — **not** `astro build` on its own: the headers step is part of the script |
 | Output directory | `dist` |
-| Node version | **22.12.0 or later** — pinned in `.nvmrc` |
+| Node version | **22.23.4 or later** — pinned in `.nvmrc` |
 
 The site is fronted by Cloudflare and served from the apex, `cdot.world`;
 `www.cdot.world` 301-redirects to it. `astro.config.mjs` sets `site` to the apex
@@ -50,7 +50,7 @@ they name a hostname that redirects, crawlers are told the canonical URL is one
 the server itself disavows. **Keep `site` in step with whichever hostname actually
 serves the page.**
 
-Astro 7 requires Node >= 22.12.0, which is newer than some hosts default to, so
+Astro 7.5 requires Node >= 22.23.4, which is newer than some hosts default to, so
 `.nvmrc` pins it. Cloudflare Pages reads that file; keeping the version in the
 repo rather than a dashboard field means the requirement travels with the code.
 
