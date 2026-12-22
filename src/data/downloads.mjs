@@ -19,7 +19,6 @@ export const downloads = [
     /* The release is arm64 only, and a browser on an Intel Mac reports itself
        exactly as one on Apple silicon, so the page says which Macs it is for. */
     detail: "Macs with Apple silicon (M1 or later)",
-    type: ".dmg",
     file: "cDot-mac-arm64.dmg",
     /* Notarised, so macOS opens it without asking. */
     hint: "",
@@ -29,7 +28,6 @@ export const downloads = [
     name: "Windows",
     label: "Windows",
     detail: "64-bit Windows (x64)",
-    type: ".exe installer",
     file: "cDot-windows-x64.exe",
     /* The installer is not signed yet, so SmartScreen stops it once. */
     hint: "If Windows says it protected your PC, choose More info, then Run anyway.",
@@ -39,8 +37,7 @@ export const downloads = [
     name: "Linux",
     label: "Linux",
     detail: "64-bit Linux (x64)",
-    type: "AppImage",
     file: "cDot-linux-x64.AppImage",
-    hint: "Allow the AppImage to run as a program, then open it.",
+    hint: "Allow the downloaded file to run as a program, then open it.",
   },
 ].map((d) => ({ ...d, url: BASE + d.file }));

@@ -9,7 +9,7 @@ import { downloads } from "../data/downloads.mjs";
 // app is not public, like the invite pages.
 const title = "Download cDot for your computer";
 const description =
-  "Download the cDot desktop app for Mac, Windows or Linux, then link it to cDot on your phone to read and send encrypted email on your computer.";
+  "Download the cDot desktop app for Mac, Windows or Linux to read and send encrypted email and chats from your computer.";
 ---
 
 <Layout title={title} description={description} noindex>
@@ -20,14 +20,14 @@ const description =
         <h1>
           cDot for <span class="glow"><span data-for="unknown phone">your computer</span>{downloads.map((d) => <span data-for={d.os} hidden>{d.label}</span>)}</span>
         </h1>
-        <p class="sub">Read and send encrypted email on your computer, then link it to the cDot app on your phone with one scan.</p>
+        <p class="sub">Read and send encrypted email and chats from your computer.</p>
         {downloads.map((d) => (
           <div class="getapp-primary" data-for={d.os} hidden>
             <a class="btn btn-primary btn-download" href={d.url}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" /></svg>
               Download cDot for {d.label}
             </a>
-            <p class="getapp-format">{d.detail} · {d.type}</p>
+            <p class="getapp-format">{d.detail}</p>
             {d.hint && <p class="getapp-hint">{d.hint}</p>}
             <p class="getapp-other">Not on {d.os === "mac" ? "a Mac" : d.label}? <a href="#downloads">See all downloads</a></p>
           </div>
@@ -41,9 +41,9 @@ const description =
       <div class="getapp-steps">
         <h2>Then link your phone</h2>
         <ol>
-          <li><span>Open cDot on your computer. It shows a code.</span></li>
-          <li><span>Scan the code with the cDot app on your phone.</span></li>
-          <li><span>Read and send encrypted email on your computer.</span></li>
+          <li><span>Open cDot on your computer. It shows a QR code.</span></li>
+          <li><span>Scan the QR code with the cDot app on your phone.</span></li>
+          <li><span>Sign in to your email account.</span></li>
         </ol>
       </div>
     </div>
@@ -59,7 +59,6 @@ const description =
               <span class="dl-yours" hidden>Your computer</span>
             </div>
             <p class="dl-detail">{d.detail}</p>
-            <p class="dl-type">{d.type}</p>
             <a class="btn btn-primary" href={d.url}>Download for {d.label}</a>
           </div>
         ))}

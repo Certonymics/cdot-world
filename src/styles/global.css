@@ -777,5 +777,4 @@
   .dl-name{font-size:17px;font-weight:600}
   .dl-yours{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(var(--brand-rgb),.22)}
   .dl-detail{font-size:14px;color:var(--ink-dim)}
-  .dl-type{font-family:var(--font-mono);font-size:13px;color:var(--ink-dim)}
   .dl-card .btn{margin-top:10px;align-self:flex-start}
