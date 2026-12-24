@@ -707,7 +707,7 @@
   .legal-plain p,.legal-plain address,.legal-plain li{color:var(--ink-dim);font-size:16px;line-height:1.7}
   .legal-plain p{margin:0 0 1.25rem;overflow-wrap:break-word}
   .legal-plain address{font-style:normal;margin:0 0 1.25rem}
-  .legal-plain ul{margin:.5rem 0 1rem;padding-left:1.25rem}
+  .legal-plain ul,.legal-plain ol{margin:.5rem 0 1rem;padding-left:1.25rem}
   .legal-plain li{margin-bottom:.25rem}
   .legal-plain a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
   .legal-plain-date{margin:3rem 0 0;font-size:.875rem;color:var(--ink-faint)}
