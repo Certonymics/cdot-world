@@ -1,0 +1,28 @@
+---
+/* How to delete cDot data: the address given wherever a data deletion link is asked
+   for. Moved from certonymity.com/cemail-data-deletion, which redirects here. The
+   text is section 11 of the privacy policy, supplied as written - do not reword it
+   without asking, and change the two together. */
+import LegalPage from "../layouts/LegalPage.astro";
+import { textPage } from "../data/pages.mjs";
+const page = textPage("cdot-data-deletion");
+---
+<LegalPage {...page}>
+  <h2>Delete your data in the app</h2>
+  <p>cDot does not create a separate backend account for you. You connect an existing Google or Microsoft email account with OAuth, and your app data is primarily stored locally on your device. It does store your public encryption and verification keys on the C-Layer blockchain.</p>
+  <p>To delete your local app data and revoke on-chain records, open cDot and go to Settings &gt; Delete account. This removes local account data from your device and starts revocation of cDot-managed records associated with the account.</p>
+
+  <h2>Request deletion without the app</h2>
+  <p>If you no longer have access to the app, you can request deletion of any cDot-managed data associated with your email address by contacting us at <!--email_off--><a href="mailto:delete-account@certonymity.com">delete-account@certonymity.com</a><!--/email_off-->. Please include:</p>
+  <ul>
+    <li>The email address you used for cDot.</li>
+    <li>A short note saying that you want your cDot data deleted.</li>
+  </ul>
+  <p>We may ask you to verify control of the email address before processing the request.</p>
+
+  <h2>Data on the C-Layer</h2>
+  <p>Records published to the C-Layer cannot be deleted, because the blockchain is append-only. When you delete your account, we revoke the link between your identifier and your public keys, so the record can no longer be resolved to you or used to encrypt mail to you. The historical entry remains on-chain but is no longer usable.</p>
+
+  <h2>Data controlled by email providers</h2>
+  <p>cDot cannot delete your Google, Gmail, Microsoft, or Outlook account. To delete data held by those providers, please use the deletion tools provided by the relevant provider.</p>
+</LegalPage>

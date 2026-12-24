@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   The text pages (privacy, terms): each page's name, title, description and
+   The text pages (privacy, terms, data deletion): each page's name, title, description and
    date, written ONCE. The page files read their <title>/description from here,
    and /llms.txt builds its "Pages" list from here, so a page's description is
    the same in its meta tags and in llms.txt and cannot drift.
@@ -25,6 +25,14 @@ export const textPages = [
     description:
       "The terms and conditions for using cDot: licence, identity verification, third-party dependencies, vulnerability disclosure, governing law and how to contact us.",
     updated: "4 November 2026.",
+  },
+  {
+    slug: "cdot-data-deletion",
+    heading: "Data deletion",
+    title: "Data deletion — cDot",
+    description:
+      "How to delete your cDot data in the app, or request its deletion by email if you no longer have the app.",
+    updated: "24 December 2026.",
   },
 ];
 
