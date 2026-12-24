@@ -10,5 +10,8 @@
         ]
       }
     ]
+  },
+  "appclips": {
+    "apps": ["D8CFV48CPT.org.certonym.cdot.Clip", "D8CFV48CPT.org.certonym.cdot.dev.Clip"]
   }
 }

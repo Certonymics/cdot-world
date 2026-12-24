@@ -160,13 +160,16 @@ dashboard, not in this repo) sends every other path on it to
 `https://dev.certonym.org/` with a 302:
 
 ```
-(http.host eq "dev.cdot.world" and not starts_with(http.request.uri.path, "/.well-known/"))
+(http.host eq "dev.cdot.world" and not starts_with(http.request.uri.path, "/.well-known/") and http.request.uri.path ne "/id" and not starts_with(http.request.uri.path, "/id/"))
 ```
 
 The rule must keep `/.well-known/` out: Apple and Android refuse an app link
 file that arrives through a redirect, and dev links stop opening the app. A
 tapped `/i/*` or `/g/*` link opens a dev build without loading the page, so
 the redirect only reaches a phone without one.
+
+It must keep `/id` out too: that is the dev KYC page (see "The KYC pages"), and
+a redirect rule runs before the Worker that serves it.
 
 To try it locally, build and run `npx wrangler pages dev dist`, then request
 `/i/quiet-falcon` with an Android user agent (302 to Google Play) and with an
@@ -193,6 +196,15 @@ app makes a new link, and the old one stops working.
   `assetlinks.json` already covers the whole domain. The page is `noindex` and
   left out of the sitemap, like the invite page.
 
+## The KYC pages
+
+`https://cdot.world/id/*` is not in this repository. A Cloudflare Worker built
+from the `certonym.org` repository serves it (`worker/id.js` there), on routes
+that take `/id` from this Pages project. What it needs from here is the
+`appclips` section of `public/.well-known/apple-app-site-association`: without
+it iOS does not open the KYC App Clip on this domain, and App Store Connect
+refuses a build that claims it.
+
 ## The desktop download page
 
 `https://cdot.world/app` is where the cDot app's "Use cDot on your computer"
@@ -203,7 +215,9 @@ link, and the person opens it on their computer.
   One inline script reads the browser's user agent (and its client hints,
   where it has them), unhides the `[data-for]` blocks for that computer and
   marks its card in "All downloads". A phone or tablet is told to open the
-  page on a computer and gets a Copy link button. Chrome OS, anything
+  page on a computer and gets a Copy link button; an iPhone or iPad also gets
+  the App Store button for the phone app, because the browser extension's QR
+  code leads here. Chrome OS, anything
   unrecognised and a browser without JavaScript see the three downloads alike.
 - The links are in `src/data/downloads.mjs`: fixed names under
   `https://downloads.cdot.world/desktop/`, the `cdot-downloads` R2 bucket's
