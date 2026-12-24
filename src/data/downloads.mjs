@@ -9,6 +9,11 @@
    in cma's .github/actions/desktop-download together.
 --------------------------------------------------------------------------- */
 
+/* The phone app, for an iPhone or iPad that opens /app. No country in the link:
+   the App Store resolves it to the person's own. Google Play has no listing to
+   link to yet. */
+export const APP_STORE_URL = "https://apps.apple.com/app/id6780592764";
+
 const BASE = "https://downloads.cdot.world/desktop/";
 
 export const downloads = [

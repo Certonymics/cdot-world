@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { downloads } from "../data/downloads.mjs";
+import { APP_STORE_URL, downloads } from "../data/downloads.mjs";
 
 // The link the cDot app's "Use cDot on your computer" screen copies and
 // shares. One inline script reads which computer opened it and shows that
@@ -33,6 +33,9 @@ const description =
           </div>
         ))}
         <p class="getapp-choose" data-for="unknown">Choose your computer below.</p>
+        <div class="getapp-primary" id="ios-app" hidden>
+          <a class="btn btn-primary" href={APP_STORE_URL}>Get cDot on the App Store</a>
+        </div>
         <div class="getapp-phone" data-for="phone" hidden>
           <p>You're on a phone or tablet. Open <span class="getapp-link">cdot.world/app</span> on your computer to download cDot there.</p>
           <button class="btn btn-ghost" type="button" id="copy-link">Copy link</button>
@@ -86,6 +89,9 @@ const description =
       document.querySelectorAll("[data-for]").forEach(function (el) {
         el.hidden = el.getAttribute("data-for").split(" ").indexOf(os) === -1;
       });
+      // Android has no store listing to offer yet, so only Apple's phones and
+      // tablets get a button for the phone app.
+      document.getElementById("ios-app").hidden = os !== "phone" || !/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
       // This computer's card says so and keeps the filled button; on a phone
       // none is filled, since nothing there can be installed.
       document.querySelectorAll(".dl-card").forEach(function (card) {
