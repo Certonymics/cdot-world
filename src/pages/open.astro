@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { APP_STORE_URL } from "../data/downloads.mjs";
+
+// Where the cDot app's own links land when no app takes them: a "Read message"
+// link in an email (?msg=1&id=), a chat link (?chat=1&room=), a computer's
+// pairing code (#pair=) and a payment request (#pay=). A phone with the app
+// opens them there and never loads this page. Pairing codes and payment
+// requests stay in the fragment, which no server sees; the script must not
+// send them anywhere either.
+const title = "Open this in cDot";
+const description =
+  "This link opens in the cDot app. Install the app, then open the link again.";
+---
+
+<Layout title={title} description={description} noindex>
+  <section class="invite">
+    <div class="wrap">
+      <p class="eyebrow">cDot link</p>
+      <h1>Open this in cDot</h1>
+      <p class="sub">This link opens in the cDot app. Install cDot, then open the link again.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" id="message" href="/app" hidden>Open in cDot</a>
+        <a class="btn btn-ghost" id="appstore" href={APP_STORE_URL} rel="noopener">Get cDot on the App Store</a>
+        <a class="btn btn-ghost" id="desktop" href="/app" hidden>Get cDot for your computer</a>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var ua = navigator.userAgent;
+      var android = /Android/.test(ua);
+      // iPadOS says it is a Mac; only its touch points give it away.
+      var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      // Android has no store listing to offer yet.
+      document.getElementById("appstore").hidden = android;
+      document.getElementById("desktop").hidden = android || apple;
+
+      // Only a message has an address on the apps' own schemes. The id is
+      // letters and digits, as the app itself requires.
+      var query = new URLSearchParams(location.search);
+      var id = query.get("id") || "";
+      if (query.get("msg") !== "1" || !/^[A-Za-z0-9]{1,64}$/.test(id)) return;
+      var message = document.getElementById("message");
+      message.href = (android || apple ? "cdot" : "org.certonym.cdot") + "://message?id=" + id;
+      if (!android && !apple) message.textContent = "Open in cDot Desktop";
+      message.hidden = false;
+    })();
+  </script>
+</Layout>
