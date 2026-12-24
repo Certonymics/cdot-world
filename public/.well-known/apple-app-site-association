@@ -6,7 +6,9 @@
         "appIDs": ["D8CFV48CPT.org.certonym.cdot", "D8CFV48CPT.org.certonym.cdot.dev"],
         "components": [
           { "/": "/i/*", "comment": "A chat invite link: /i/<handle>" },
-          { "/": "/g/*", "comment": "A group link: /g/<token>" }
+          { "/": "/g/*", "comment": "A group link: /g/<token>" },
+          { "/": "/open", "comment": "A message, chat, pairing or payment link" },
+          { "/": "/open/", "comment": "The same, as the page's own address has it" }
         ]
       }
     ]

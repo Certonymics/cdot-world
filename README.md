@@ -88,6 +88,7 @@ src/
     sitemap.xml.ts            generates /sitemap.xml from the pages that exist
     404.astro                 not-found page; noindex, no canonical
     privacy.astro             the Privacy Notice: c.Email's privacy policy, naming cDot; the app's KYC consent links here
+    open.astro                where the app's own links land without the app (see "The app's own links")
     app.astro                 /app, the desktop app's download page; noindex (see "The desktop download page")
   components/
     Header.astro              logo lockup + tagline + nav + mobile menu script
@@ -195,6 +196,22 @@ app makes a new link, and the old one stops working.
 - `/g/*` is claimed in `apple-app-site-association` next to `/i/*`;
   `assetlinks.json` already covers the whole domain. The page is `noindex` and
   left out of the sitemap, like the invite page.
+
+## The app's own links
+
+`https://cdot.world/open` is the page the cDot app's message (`?msg=1&id=`),
+chat (`?chat=1&room=`), pairing (`#pair=`) and payment (`#pay=`) links move to
+from `https://c.email/`. A phone with the app opens them there:
+`apple-app-site-association` claims `/open` for iOS, and `assetlinks.json`
+covers the whole domain for Android. Everyone else gets `src/pages/open.astro`.
+
+- They have a page of their own because Android matches a link by its path
+  alone: claiming `/` would open the app on every visit to the home page.
+- A message link gets an "Open in cDot" button, on the app's `cdot://` scheme
+  or cDot Desktop's. The other links have no such address, so the page asks the
+  reader to install the app and open the link again.
+- A pairing or payment link carries its content in the fragment, which never
+  reaches the server. Keep it that way: no script here may send it on.
 
 ## The KYC pages
 
