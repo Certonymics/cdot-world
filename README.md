@@ -88,6 +88,7 @@ src/
     sitemap.xml.ts            generates /sitemap.xml from the pages that exist
     404.astro                 not-found page; noindex, no canonical
     privacy.astro             the Privacy Notice: c.Email's privacy policy, naming cDot; the app's KYC consent links here
+    cdot-data-deletion.astro  how to delete cDot data: section 11 of the privacy policy; certonymity.com/cemail-data-deletion redirects here
     open.astro                where the app's own links land without the app (see "The app's own links")
     app.astro                 /app, the desktop app's download page; noindex (see "The desktop download page")
   components/
