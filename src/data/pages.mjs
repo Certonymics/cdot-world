@@ -16,7 +16,7 @@ export const textPages = [
     title: "Privacy policy — cDot",
     description:
       "The privacy policy for cdot.world: what we collect through the contact form and node signup, how the live map works, and your rights.",
-    updated: "4 November 2026.",
+    updated: "24 December 2026.",
   },
   {
     slug: "terms",
