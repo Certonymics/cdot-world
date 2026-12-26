@@ -15,16 +15,16 @@ export const textPages = [
     heading: "Privacy policy",
     title: "Privacy policy — cDot",
     description:
-      "The privacy policy for cdot.world: what we collect through the contact form and node signup, how the live map works, and your rights.",
-    updated: "24 December 2026.",
+      "The privacy policy for cDot: what we collect and why, how identity verification, the Assistant, the Wallet and encryption work, and your rights.",
+    updated: "26 December 2026.",
   },
   {
     slug: "terms",
     heading: "Terms and conditions",
     title: "Terms and conditions — cDot",
     description:
-      "The terms and conditions for using cDot: licence, identity verification, third-party dependencies, vulnerability disclosure, governing law and how to contact us.",
-    updated: "4 November 2026.",
+      "The terms and conditions for using cDot: licence, identity, chat, the Assistant, the Wallet, vulnerability disclosure, governing law and how to contact us.",
+    updated: "26 December 2026.",
   },
   {
     slug: "cdot-data-deletion",
@@ -32,7 +32,7 @@ export const textPages = [
     title: "Data deletion — cDot",
     description:
       "How to delete your cDot data in the app, or request its deletion by email if you no longer have the app.",
-    updated: "24 December 2026.",
+    updated: "26 December 2026.",
   },
 ];
 

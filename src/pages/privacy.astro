@@ -13,13 +13,45 @@ const page = textPage("privacy");
 
   <h2>2. Information we collect</h2>
   <p>We collect information that you provide directly to us, including your email address, and your message where you send one, when you contact us using our online form (whether for support, press enquiries, a business demo or anything else), or your email address when you sign up to run a blockchain node. The legal basis for this is consent.</p>
-  <p>We may also collect pseudonymised device information and usage metrics to improve app performance and address errors. The legal basis for this is our legitimate interest to improve the quality of our services.</p>
-  <p>If you choose to use our end-to-end encryption feature, encrypted message content is stored only on your device. We never receive it and cannot decrypt it.</p>
+  <p>When you use the cDot app, we also collect:</p>
+  <ul>
+    <li><strong>Account details:</strong> your email addresses, chat handle, display name and profile picture, and the identifiers we give your accounts.</li>
+    <li><strong>Email notifications:</strong> when you send an email, the app tells our notification service who it is from and to, and the message’s ID, so that recipients who use cDot are notified when it arrives. We keep only a salted hash of each address and the message’s ID, for up to ten minutes. We do not receive the email itself.</li>
+    <li><strong>Contacts:</strong> to show you which of the people you email use cDot, the app looks up hashed versions of their addresses on our servers. We use these only to answer, and do not keep a record of whom you looked up.</li>
+    <li><strong>Chat details:</strong> room names, who is in each room, when messages are sent, and the IP address you connect from. If you start a chat from a calendar event, the room is named after the event.</li>
+    <li><strong>Device details:</strong> the token your phone uses to receive notifications, and the checks that show the app is genuine.</li>
+    <li><strong>Support messages:</strong> what you send to our support team.</li>
+    <li><strong>Reports:</strong> if you report a reply from the Assistant, your message and the reply. If you report a chat message, a person or a chat, what you reported, the chat’s name, your username and any reason you give.</li>
+  </ul>
+  <p>The legal basis for this is performance of our contract with you.</p>
+  <p>If you turn on Share usage data in Settings, we also collect information about how you use the app, to improve cDot and fix problems. The legal basis for this is your consent. The browser extension collects the same kind of information whenever you use it. The legal basis for that is our legitimate interest to improve the quality of our services. In both, the information is linked to a coded (hashed) version of the email address you signed in with.</p>
+  <p>cDot also sends crash and error reports to Sentry. Section 5 lists what Sentry receives. The legal basis for this is our legitimate interest to keep cDot working.</p>
+  <p>Messages, voice messages, calls and files you exchange with other people in cDot chat are end-to-end encrypted, and so are emails you choose to encrypt. We do not read them. Two exceptions to know about: the Assistant can read messages in order to help you (section 2b), and we receive a message that someone in the chat reports to us.</p>
 
   <h3>2a. Our identity verification process</h3>
-  <p>To authenticate your email, we require you to verify your identity by scanning an existing identity document (ID), including the NFC chip, and completing a liveness check. This information is processed on your device only, and only once, for that purpose. It is never transmitted to us — we do not receive it, store it, or have any means of accessing it. Proofs derived from this information, which contain no identity details, are described in section 3.</p>
-  <p>As part of the same process, a template of your biometric data is also created and stored on your device only. This is so you can read For Your Eyes Only emails, which use a continuous presence check to ensure they are only decrypted when the intended recipient is looking at the screen. This template never leaves your device, and we have no access to it.</p>
-  <p>The legal basis for this process is explicit consent.</p>
+  <p>You can choose to verify your identity by scanning an existing identity document (ID), including the NFC chip, and completing a face check. If you do, the information from your document and the face check is sent to our servers in the UK, where we check that the document is genuine and that you are the person it belongs to.</p>
+  <p>We keep an encrypted copy in our identity vault, so that you do not have to verify again and can recover your account if you lose your phone. It holds:</p>
+  <ul>
+    <li>The details on your document, such as your name, date of birth, gender, nationality and document number.</li>
+    <li>The images from the scan, and the data read from the chip.</li>
+    <li>A selfie from the face check.</li>
+    <li>A biometric template, which is a set of numbers that describes your face.</li>
+  </ul>
+  <p>We use the template and the face check to confirm it is you when you restore your account, verify again or ask us to delete your data.</p>
+  <p>A copy of the template is also stored on your device. It lets you read For Your Eyes Only messages, which use a continuous presence check so that they are only shown while the intended recipient is looking at the screen. That check runs on your device, and its camera images are not sent to us.</p>
+  <p>The legal basis for this process is your explicit consent. You can withdraw it at any time by deleting your identity data, as described in section 11.</p>
+
+  <h3>2b. The Assistant</h3>
+  <p>If you use the Assistant that we host, what you type is sent through our servers to Anthropic’s Claude, an AI model that runs on Amazon Bedrock in our own AWS account. So are the emails and chats it reads to answer you, whether your identity is verified, which email providers you have connected and whether you have a chat handle. If you allow it when asked, it also receives your recent activity in the app and the state of your drafts, outbox and sent mail. The app asks you to agree to this before your first message.</p>
+  <p>The Assistant can read your email messages and your chats, including end-to-end encrypted chats, only after you have explicitly allowed it, and you can turn this off again in Settings. Reading encrypted email is a separate choice, also off until you turn it on. The first time you mention the Assistant in a chat, it asks whether it may read the chats you mention it in. For Your Eyes Only messages, spam and trash are never shared with it. We do not keep your questions, what the Assistant reads or its answers once it has replied, unless you report a reply to us. We do keep a record of how much you use it. The legal basis for this is your consent.</p>
+  <p>If you connect the Assistant to a server of your own choosing, this information goes to that server instead, and its operator is responsible for it.</p>
+
+  <h3>2c. The Wallet</h3>
+  <p>If you use the Wallet, your balances and payments are processed on the P-Layer, our own payment network. Your device encrypts them, and they are opened only inside secure hardware called a trusted execution environment (TEE). The network is designed so that we cannot see your balance, whom you pay or how much. It does not receive your name or email address.</p>
+  <p>If you move coins between the P-Layer and another blockchain, that transfer can be seen on the other blockchain.</p>
+
+  <h3>2d. Recovering your account</h3>
+  <p>So that you can move to a new phone, cDot keeps a sealed copy of your account data, such as your keys, your sign-in details and the details from your identity check. The key that opens it is split between several recovery servers, which are run by independent organisations. It is put together only on your new phone, once you have proved who you are. No single organisation can open the copy on its own.</p>
 
   <h2>3. How we use this information</h2>
   <p>We use the information we collect to:</p>
@@ -28,57 +60,93 @@ const page = textPage("privacy");
     <li>Enable end-to-end encryption for secure communications.</li>
     <li>Enable our ‘For Your Eyes Only’ setting, which requires users to pass a continuous presence check to decrypt an email.</li>
     <li>Maintain and improve cDot’s functionality, stability, and security.</li>
+    <li>Verify your identity, keep it verified, and restore your account on a new device.</li>
+    <li>Provide the Assistant and the Wallet, if you use them.</li>
+    <li>Prevent fraud and abuse.</li>
     <li>Communicate with you.</li>
     <li>Comply with legal obligations and enforce our terms and conditions.</li>
   </ul>
-  <p>We publish only yes/no proofs derived from your ID — for example, that you are over 18 — to the C-Layer. These contain no identity information and cannot be reversed to reveal your document or your name.</p>
-  <p>We use your email address and message only to reply to your enquiry. They are never sold or used for marketing. To see, correct or delete your data, email <!--email_off--><a href={`mailto:${company.email}`}>{company.email}</a><!--/email_off-->.</p>
+  <p>To let other people check that an email address or chat handle belongs to a verified person, we publish a record on the C-Layer, a public blockchain. It includes an identifier, your public keys, a salted hash of your email address or chat handle, whether your document was checked by its chip or its image, and the age you have been shown to be over (16, 18 or 21). It also contains entries that are encrypted so that only we can read them: our internal ID for you, the dates of your identity checks and the service you verified through. If you use the Wallet, it also includes your Wallet identifiers. We do not publish your name, your document or your face data there.</p>
+  <p>When you send a signed email, or share your identity in a chat, the people who receive it see your verified name and can keep the proof of it. When you show someone your identity code, their app receives the details you chose to prove and a face template, which it uses to check that the code belongs to you.</p>
+  <p>When you contact us through our online form, we use your email address and message only to reply to your enquiry. They are never sold or used for marketing. To see, correct or delete your data, email <!--email_off--><a href={`mailto:${company.email}`}>{company.email}</a><!--/email_off-->.</p>
 
   <h2>4. Data retention</h2>
-  <p>We retain minimal user data and only for as long as necessary. Access tokens and cached metadata are stored locally and cleared upon logout.</p>
+  <p>We keep personal data only for as long as we need it:</p>
+  <ul>
+    <li><strong>Your identity data</strong> (section 2a): until you delete it. If you have not set up account recovery, we delete it three years after your last identity check. Data from a check you did not finish is deleted after about a week.</li>
+    <li><strong>Email notifications:</strong> up to ten minutes.</li>
+    <li><strong>Chat:</strong> files are removed from our server when nobody has opened them for 90 days. The IP addresses you connect from are kept for up to 200 days. A cDot chat account that is not linked to a C-Layer record and has not been used for 180 days is closed. Encrypted messages are kept without a time limit, so that you can read them on a new device.</li>
+    <li><strong>The Assistant:</strong> your questions and its answers are not kept after the reply, unless you report one. Usage records are kept for one year.</li>
+    <li><strong>Server logs:</strong> one year.</li>
+    <li><strong>Usage information:</strong> up to five years.</li>
+    <li><strong>Crash and error reports:</strong> up to 90 days.</li>
+    <li><strong>Support messages and reports:</strong> until you ask us to delete them.</li>
+  </ul>
+  <p>When you delete data, copies can remain in our database backups for up to 35 days. We also keep a record that a deletion took place, containing our internal ID for you but no identity details, for at least one year.</p>
+  <p>Access tokens and cached information are stored on your device and cleared when you remove the account.</p>
 
   <h2>5. Third-party services</h2>
   <p>We use the following third-party services:</p>
   <ul>
     <li><strong>Google and Outlook APIs</strong> (Gmail, Outlook Mail, OAuth 2.0): To access your Gmail or Outlook inbox and send/receive messages.</li>
+    <li><strong>Other email providers</strong>: If you connect another mailbox (IMAP), your device signs in to your provider directly with the password you enter.</li>
     <li><strong>Google Sheets</strong>: To record and store expressions of interest in running a C-Layer node, as well as user email addresses and messages where the user has explicitly chosen to use our online contact form.</li>
-    <li><strong>Mixpanel</strong>: To collect product analytics and identify issues.</li>
+    <li><strong>Mixpanel</strong>: To collect product analytics and identify issues. In the app, this happens only if you turn on Share usage data in Settings. The browser extension always sends usage information. Mixpanel receives a coded (hashed) version of the email address you signed in with.</li>
+    <li><strong>Sentry</strong>: To collect crash and error reports and count crashes. Sentry receives details of your device, a random ID for your installation of the app, and your recent activity in the app. A report can also include the ID of your connected account. We do not attach your name or email address. On an iPhone, Sentry can also record your IP address.</li>
+    <li><strong>Amazon Web Services</strong>: To host our servers, including the identity vault and chat, and to run the Assistant’s AI model, Anthropic’s Claude, through Amazon Bedrock.</li>
+    <li><strong>Google Firebase</strong>: To deliver notifications.</li>
+    <li><strong>Apple and Google</strong>: To deliver notifications and check that the app is genuine.</li>
+    <li><strong>LiveKit</strong>: To relay voice and video calls, which stay end-to-end encrypted. It receives your IP address.</li>
     <li><strong>Chatwoot</strong>: To provide dedicated customer support. Our help centre is built with Chatwoot but self-hosted.</li>
     <li><strong>Cloudflare</strong>: To host and deliver this website.</li>
   </ul>
   <p>cDot’s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
   <h2>6. International transfers</h2>
+  <p>Our own servers, including the identity vault and chat, are in the UK. The Assistant’s AI model runs in Amazon Web Services data centres in the European Union. Sentry stores its reports in the European Union. Mixpanel processes the app’s usage data in the United States, and the browser extension’s in the European Union. LiveKit relays calls through data centres close to the people in them, which can be outside the UK and the European Economic Area.</p>
   <p>Some of our service providers are located outside the UK and European Economic Area. Where personal data is transferred internationally, we rely on UK adequacy regulations or the International Data Transfer Agreement / EU Standard Contractual Clauses, together with additional safeguards where required.</p>
 
   <h2>7. Information sharing</h2>
-  <p>We do not sell or trade your personal information. We share non-sensitive data with the service providers listed above, who act only on our instructions and cannot use it for their own purposes. We do not otherwise transfer your personal information to third parties without your consent.</p>
+  <p>We do not sell or trade your personal information. We share data with the service providers listed above, who act on our instructions and cannot use it for their own purposes. The exceptions are your email provider and the app stores, which are responsible for their own use of your data.</p>
+  <p>The people you communicate with see what you send them, including your verified name where you sign a message or share your identity.</p>
+  <p>We do not otherwise transfer your personal information to third parties without your consent.</p>
 
   <h2>8. Information security</h2>
   <p>We implement extra measures to secure your information on your device through post-quantum secure encryption.</p>
   <p>cDot has completed a Cloud Application Security Assessment (CASA), the App Defense Alliance framework required by Google for apps that access Gmail data. It verifies that our app meets a recognised baseline of application-security controls — including secure data handling, encryption in transit, and the ability to delete user data on request. Independent penetration tests and cryptographic reviews are planned, with the results to be published.</p>
   <p>If we become aware of a personal data breach affecting your information, we will report it to the Information Commissioner's Office (ICO) without undue delay and, where feasible, within 72 hours of becoming aware of it. Where a breach is likely to result in a high risk to your rights and freedoms, we will also notify you directly without undue delay, and will tell you what happened, which data was involved, what we are doing in response, and what steps you can take to protect yourself.</p>
-  <p>Because of how cDot is designed, the personal data we hold is deliberately limited. Your private decryption key, your message content, your biometric template, and the information contained on your identity document are stored only on your device and are never held on our servers. A breach of our systems would not expose them.</p>
+  <p>Our servers do not store your end-to-end encrypted messages in readable form. We do hold sensitive data: the information from your identity document and face check, and your biometric template. All of it is stored encrypted. The identity vault is kept apart from our other systems, in its own account with its own access controls. No system is completely secure. A serious breach could expose this data.</p>
 
   <h2>9. End-to-end encryption</h2>
-  <p>cDot uses end-to-end encryption to protect your email communications. Encrypted emails are readable only by the sender and the intended recipients. We do not store or have access to your private encryption keys or emails.</p>
+  <p>cDot uses end-to-end encryption to protect your emails and chats. Encrypted emails are readable only by the sender and the intended recipients. We do not store your emails. Your private encryption keys are created on your devices, and we cannot read them. A sealed copy is kept so that you can recover your account, as described in section 2d.</p>
+  <p>cDot chat is built on Matrix, an open standard for messaging, and works with other Matrix apps and servers. Every chat you start in cDot is end-to-end encrypted: only the people in it can read the messages and files or take part in the calls, and the Assistant if you allow it (section 2b). Our chat server also keeps a copy of your chat keys, locked with a key that only you have.</p>
+  <p>A chat that someone started in another Matrix app may not be encrypted. cDot marks it “not encrypted”. If you or someone you chat with has an account on another Matrix server, that server also keeps a copy of the messages, encrypted in an encrypted chat, and can see details such as who is in the chat and when messages are sent.</p>
+  <p>If you receive an encrypted email before you have an encryption key in cDot, the key to read it comes from several key servers, once you have shown that the address is yours. They are run by independent organisations, and no single one of them can make the key on its own.</p>
 
   <h2>10. App permissions</h2>
-  <p>Use of authentication and end-to-end encryption is optional and controlled per message. You can revoke cDot’s access to your email account, camera, and biometrics at any time. Deleting the cDot app will delete all information held on your device.</p>
+  <p>Use of authentication and end-to-end encryption is optional and controlled per message. You can revoke cDot’s access to your email account, camera, and biometrics at any time. Deleting the cDot app will delete all information held on your device. It does not delete the information on our servers. To delete that, follow section 11 before you delete the app.</p>
 
   <h2>11. Data deletion</h2>
 
   <h3>11a. Delete your data in the app</h3>
-  <p>cDot does not create a separate backend account for you. You connect an existing Google or Microsoft email account with OAuth, and your app data is primarily stored locally on your device. It does store your public encryption and verification keys on the C-Layer blockchain.</p>
-  <p>To delete your data, follow these steps in cDot, in this order:</p>
-  <ol>
-    <li><strong>Delete your identity data</strong>, if you have verified your identity. Open the You tab, go to General &gt; Delete identity data, and tap Delete my identity data. This deletes what our servers keep about your verified identity: your ID document scans, face data, identity record and backup. Your email addresses and chat handles lose their verification, and your vault is closed. Do this on a phone that is set up with your identity. From any other phone, your backup is not deleted, so ask us to delete it by email as described below.</li>
+  <p>You connect your existing email account to cDot, and your emails are stored on your device. We also keep some data on our servers, as described in sections 2 to 2d, and publish a record on the C-Layer, as described in section 3.</p>
+  <p><strong>To delete everything</strong>, open the You tab, go to General &gt; Delete account, and tap Delete account. We ask you to confirm with your face, fingerprint or passcode. This can’t be undone. If you have verified your identity, do it on the phone that is set up with it. It deletes:</p>
+  <ul>
+    <li>Your verified identity: your ID document scans, face data and identity record.</li>
+    <li>Every email address in the app, with its keys and the emails saved on your phone. Your mailbox stays with your email provider, but emails encrypted for the address can no longer be read.</li>
+    <li>Your cdot.chat account, which is closed for good. A chat account from another server is only signed out.</li>
+  </ul>
+  <p>If a wallet in cDot holds money, move the money out before you start. The wallet stays on your phone only until you delete the app.</p>
+  <p>If something cannot be deleted, the app tells you what is left. Email <!--email_off--><a href="mailto:delete-account@certonymity.com">delete-account@certonymity.com</a><!--/email_off--> and we will delete it. When you have finished, delete the app: other data saved on your phone, such as your document scan, stays there until you do.</p>
+  <p><strong>To delete only part of your data</strong>, use one of these:</p>
+  <ul>
+    <li><strong>Delete your identity data</strong>, if you have verified your identity. Open the You tab, go to General &gt; Delete identity data, and tap Delete my identity data. This deletes what our servers keep about your verified identity: your ID document scans, face data and identity record. Your email addresses and chat handles lose their verification, and your vault is closed.</li>
     <li><strong>Remove each email account.</strong> Open the menu, tap Manage email accounts, then tap Remove this email under each account. This removes the account’s cached emails and encryption keys from your device, and starts revocation of cDot-managed records associated with it. The chat account that came with the email address is closed for good. If you have any other chat accounts, open the menu, tap Manage chat accounts, then tap Remove this chat account under each one.</li>
-    <li><strong>Delete the app.</strong> The document scan and other data saved on your device stay there until you do.</li>
-  </ol>
+  </ul>
+  <p>None of these steps deletes usage information, crash reports, support messages, reports or messages you have already sent to other people. To ask us to delete the information we hold, use section 11b.</p>
 
   <h3>11b. Request deletion without the app</h3>
-  <p>If you no longer have access to the app, you can request deletion of any cDot-managed data associated with your email address by contacting us at <!--email_off--><a href="mailto:delete-account@certonymity.com">delete-account@certonymity.com</a><!--/email_off-->. Please include:</p>
+  <p>If you no longer have access to the app, or want us to delete data that the app cannot, you can request deletion of any cDot-managed data associated with your email address by contacting us at <!--email_off--><a href="mailto:delete-account@certonymity.com">delete-account@certonymity.com</a><!--/email_off-->. Please include:</p>
   <ul>
     <li>The email address you used for cDot.</li>
     <li>A short note saying that you want your cDot data deleted.</li>
@@ -86,20 +154,20 @@ const page = textPage("privacy");
   <p>We may ask you to verify control of the email address before processing the request.</p>
 
   <h3>11c. Data on the C-Layer</h3>
-  <p>Records published to the C-Layer cannot be deleted, because the blockchain is append-only. When you delete your account, we revoke the link between your identifier and your public keys, so the record can no longer be resolved to you or used to encrypt mail to you. The historical entry remains on-chain but is no longer usable.</p>
+  <p>Entries on the C-Layer cannot be erased from its history, because the blockchain is append-only. When you delete your account or your identity data, or remove an email address, we remove the current record, so that your email address or chat handle no longer leads to it and it can no longer be used to encrypt mail to you. Earlier entries, including the encrypted ones described in section 3, remain in the blockchain’s history.</p>
 
   <h3>11d. Data controlled by email providers</h3>
-  <p>cDot cannot delete your Google, Gmail, Microsoft, or Outlook account. To delete data held by those providers, please use the deletion tools provided by the relevant provider.</p>
+  <p>cDot cannot delete your Google, Gmail, Microsoft or Outlook account, or any other mailbox you connect. To delete data held by those providers, please use the deletion tools provided by the relevant provider.</p>
 
   <h2>12. Changes to this privacy policy</h2>
   <p>We may update this privacy policy at any time. We will notify you within cDot of any significant changes and update the date below.</p>
 
   <h2>13. Business transfers and service closure</h2>
   <p>If Certonymity is involved in a merger, acquisition, reorganisation, or sale of assets, personal data we hold may be transferred as part of that transaction. Any recipient will remain bound by this privacy policy, or by a policy that is at least as protective of your data, until we give you notice of any change. We will notify you within cDot before any such transfer takes effect.</p>
-  <p>If we decide to discontinue cDot, we will give you at least 30 days’ notice within the app, and by email where we hold an address for you. During that period you will be able to continue reading your existing encrypted messages and to export or delete your data. At the end of the notice period we will delete the personal data we hold, except where we are required to retain it by law. Your email account is unaffected in either case: it remains with your existing provider and is not ours to transfer. Public keys and attestations published to the C-Layer do not contain your identity information and may persist on the blockchain independently of us.</p>
+  <p>If we decide to discontinue cDot, we will give you at least 30 days’ notice within the app, and by email where we hold an address for you. During that period you will be able to continue reading your existing encrypted messages and to export or delete your data. At the end of the notice period we will delete the personal data we hold, except where we are required to retain it by law. Your email account is unaffected in either case: it remains with your existing provider and is not ours to transfer. Records published to the C-Layer do not contain your name, document or face data, and may persist on the blockchain independently of us.</p>
 
   <h2>14. Your rights</h2>
-  <p>You have the right to: access the personal data we hold about you; have inaccurate data corrected; have your data erased; restrict or object to our processing; receive your data in a portable format; and withdraw consent where we rely on it. Because most of your data is stored only on your device, you can exercise many of these rights directly in the app. To make a request, contact us at <!--email_off--><a href="mailto:support@certonymity.com">support@certonymity.com</a><!--/email_off-->. We will respond within one month, and usually much sooner.</p>
+  <p>You have the right to: access the personal data we hold about you; have inaccurate data corrected; have your data erased; restrict or object to our processing; receive your data in a portable format; and withdraw consent where we rely on it. You can exercise some of these rights directly in the app, as described in section 11. To make a request, contact us at <!--email_off--><a href="mailto:support@certonymity.com">support@certonymity.com</a><!--/email_off-->. We will respond within one month, and usually much sooner.</p>
   <p>If you are unhappy with how we have handled your data, you can complain to us via the details below, to the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>, or to your local supervisory authority if you are in the EU.</p>
 
   <h2>15. Website cookies</h2>
