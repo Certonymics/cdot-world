@@ -9,16 +9,24 @@ const page = textPage("cdot-data-deletion");
 ---
 <LegalPage {...page}>
   <h2>Delete your data in the app</h2>
-  <p>cDot does not create a separate backend account for you. You connect an existing Google or Microsoft email account with OAuth, and your app data is primarily stored locally on your device. It does store your public encryption and verification keys on the C-Layer blockchain.</p>
-  <p>To delete your data, follow these steps in cDot, in this order:</p>
-  <ol>
-    <li><strong>Delete your identity data</strong>, if you have verified your identity. Open the You tab, go to General &gt; Delete identity data, and tap Delete my identity data. This deletes what our servers keep about your verified identity: your ID document scans, face data, identity record and backup. Your email addresses and chat handles lose their verification, and your vault is closed. Do this on a phone that is set up with your identity. From any other phone, your backup is not deleted, so ask us to delete it by email as described below.</li>
+  <p>You connect your existing email account to cDot, and your emails are stored on your device. We also keep some data on our servers and publish a record on the C-Layer, as described in our <a href="/privacy/">privacy policy</a>.</p>
+  <p><strong>To delete everything</strong>, open the You tab, go to General &gt; Delete account, and tap Delete account. We ask you to confirm with your face, fingerprint or passcode. This can’t be undone. If you have verified your identity, do it on the phone that is set up with it. It deletes:</p>
+  <ul>
+    <li>Your verified identity: your ID document scans, face data and identity record.</li>
+    <li>Every email address in the app, with its keys and the emails saved on your phone. Your mailbox stays with your email provider, but emails encrypted for the address can no longer be read.</li>
+    <li>Your cdot.chat account, which is closed for good. A chat account from another server is only signed out.</li>
+  </ul>
+  <p>If a wallet in cDot holds money, move the money out before you start. The wallet stays on your phone only until you delete the app.</p>
+  <p>If something cannot be deleted, the app tells you what is left. Email <!--email_off--><a href="mailto:delete-account@certonymity.com">delete-account@certonymity.com</a><!--/email_off--> and we will delete it. When you have finished, delete the app: other data saved on your phone, such as your document scan, stays there until you do.</p>
+  <p><strong>To delete only part of your data</strong>, use one of these:</p>
+  <ul>
+    <li><strong>Delete your identity data</strong>, if you have verified your identity. Open the You tab, go to General &gt; Delete identity data, and tap Delete my identity data. This deletes what our servers keep about your verified identity: your ID document scans, face data and identity record. Your email addresses and chat handles lose their verification, and your vault is closed.</li>
     <li><strong>Remove each email account.</strong> Open the menu, tap Manage email accounts, then tap Remove this email under each account. This removes the account’s cached emails and encryption keys from your device, and starts revocation of cDot-managed records associated with it. The chat account that came with the email address is closed for good. If you have any other chat accounts, open the menu, tap Manage chat accounts, then tap Remove this chat account under each one.</li>
-    <li><strong>Delete the app.</strong> The document scan and other data saved on your device stay there until you do.</li>
-  </ol>
+  </ul>
+  <p>None of these steps deletes usage information, crash reports, support messages, reports or messages you have already sent to other people. To ask us to delete the information we hold, see “Request deletion without the app” below.</p>
 
   <h2>Request deletion without the app</h2>
-  <p>If you no longer have access to the app, you can request deletion of any cDot-managed data associated with your email address by contacting us at <!--email_off--><a href="mailto:delete-account@certonymity.com">delete-account@certonymity.com</a><!--/email_off-->. Please include:</p>
+  <p>If you no longer have access to the app, or want us to delete data that the app cannot, you can request deletion of any cDot-managed data associated with your email address by contacting us at <!--email_off--><a href="mailto:delete-account@certonymity.com">delete-account@certonymity.com</a><!--/email_off-->. Please include:</p>
   <ul>
     <li>The email address you used for cDot.</li>
     <li>A short note saying that you want your cDot data deleted.</li>
@@ -26,8 +34,8 @@ const page = textPage("cdot-data-deletion");
   <p>We may ask you to verify control of the email address before processing the request.</p>
 
   <h2>Data on the C-Layer</h2>
-  <p>Records published to the C-Layer cannot be deleted, because the blockchain is append-only. When you delete your account, we revoke the link between your identifier and your public keys, so the record can no longer be resolved to you or used to encrypt mail to you. The historical entry remains on-chain but is no longer usable.</p>
+  <p>Entries on the C-Layer cannot be erased from its history, because the blockchain is append-only. When you delete your account or your identity data, or remove an email address, we remove the current record, so that your email address or chat handle no longer leads to it and it can no longer be used to encrypt mail to you. Earlier entries, including the encrypted ones described in section 3 of our privacy policy, remain in the blockchain’s history.</p>
 
   <h2>Data controlled by email providers</h2>
-  <p>cDot cannot delete your Google, Gmail, Microsoft, or Outlook account. To delete data held by those providers, please use the deletion tools provided by the relevant provider.</p>
+  <p>cDot cannot delete your Google, Gmail, Microsoft or Outlook account, or any other mailbox you connect. To delete data held by those providers, please use the deletion tools provided by the relevant provider.</p>
 </LegalPage>
